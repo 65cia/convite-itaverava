@@ -18,7 +18,6 @@
     --texto:#f6f1e3;
     --suave:#c9d6c4;
     --erro:#ff9b8a;
-    --madeira:#5a3b22;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0}
@@ -26,77 +25,92 @@
     background:radial-gradient(120% 60% at 50% 0%,var(--fundo2),var(--fundo) 70%) var(--fundo);
     color:var(--texto);
     font-family:Georgia,"Times New Roman",serif;
-    line-height:1.5;
-    padding:env(safe-area-inset-top) 0 calc(96px + env(safe-area-inset-bottom));
+    line-height:1.45;
     min-height:100vh;
+    padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
   }
-  main{max-width:480px;margin:0 auto;padding:0 16px}
-  .convite{display:block;width:100%;height:auto;border-radius:14px;margin-top:16px;
-    border:2px solid var(--ouro-esc);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  main{max-width:560px;margin:0 auto;padding:12px 14px 20px}
+  /* se o navegador estiver em "site para computador", ocupa a tela toda */
+  @media (max-width:1000px){ main{max-width:none} }
 
-  .acoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .convite{
+    display:block;margin:0 auto;
+    width:auto;max-width:100%;height:auto;aspect-ratio:900/1127;
+    max-height:calc(100vh - 270px);
+    max-height:calc(100svh - 270px);
+    border-radius:14px;border:2px solid var(--ouro-esc);
+    box-shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+
+  .menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
   .btn{
     display:flex;align-items:center;justify-content:center;gap:8px;
-    min-height:52px;padding:10px 12px;border-radius:12px;border:2px solid var(--ouro);
-    background:transparent;color:var(--ouro);font:700 1rem/1.2 Georgia,serif;text-align:center;
-    text-decoration:none;cursor:pointer;
+    min-height:56px;padding:10px 12px;border-radius:12px;border:2px solid var(--ouro);
+    background:transparent;color:var(--ouro);font:700 1.1rem/1.2 Georgia,serif;text-align:center;
+    text-decoration:none;cursor:pointer;width:100%;
   }
   .btn:active{transform:translateY(1px)}
-  .btn svg{width:20px;height:20px;flex:none}
-  .btn.cheio{grid-column:1/-1;background:var(--ouro);color:#2b1d05;border-color:var(--ouro)}
-  .btn:focus-visible,input:focus-visible,.passo button:focus-visible,.zap:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .btn svg{width:22px;height:22px;flex:none}
+  .btn.principal{grid-column:1/-1;background:var(--ouro);color:#2b1d05;font-size:1.25rem;min-height:62px}
+  .btn.zap{border-color:#25d366;background:#25d366;color:#052e16}
+  .btn[disabled]{opacity:.6}
+  .btn:focus-visible,input:focus-visible,.passo button:focus-visible,.fechar:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
-  .rota{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  footer{margin:14px 0 0;text-align:center;color:var(--suave);font-size:.82rem}
 
-  h2{font-size:1.5rem;margin:32px 0 4px;color:var(--ouro);letter-spacing:.2px}
-  .sub{margin:0 0 16px;color:var(--suave);font-size:.98rem}
+  /* janelas que sobem de baixo */
+  .camada{
+    position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.65);
+    display:flex;align-items:flex-end;justify-content:center;
+  }
+  .camada[hidden]{display:none}
+  .folha{
+    width:100%;max-width:560px;max-height:92vh;max-height:92svh;overflow:auto;
+    background:var(--painel);border-top:2px solid var(--ouro);border-radius:20px 20px 0 0;
+    padding:16px 16px calc(18px + env(safe-area-inset-bottom));
+    animation:sobe .25s ease-out;
+  }
+  @keyframes sobe{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+  @media (prefers-reduced-motion:reduce){.folha{animation:none}}
 
-  form{background:var(--painel);border:1px solid rgba(233,185,59,.35);border-radius:16px;padding:18px 16px}
-  label.campo{display:block;font-weight:700;margin-bottom:6px}
+  .topo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .topo h2{margin:0;font-size:1.4rem;color:var(--ouro)}
+  .fechar{
+    width:44px;height:44px;border-radius:50%;border:2px solid var(--suave);background:transparent;
+    color:var(--suave);font:400 1.6rem/1 Georgia,serif;cursor:pointer;padding:0;flex:none;
+  }
+
+  label.campo{display:block;font-weight:700;margin:8px 0 6px}
   input[type=text]{
-    width:100%;min-height:52px;border-radius:10px;border:2px solid transparent;
-    background:#0d2619;color:var(--texto);font:1.1rem Georgia,serif;padding:10px 14px;
+    width:100%;min-height:54px;border-radius:10px;border:2px solid transparent;
+    background:#0d2619;color:var(--texto);font:1.15rem Georgia,serif;padding:10px 14px;
   }
   input[type=text]::placeholder{color:#7f9a86}
   input[type=text]:focus{border-color:var(--ouro);outline:none}
 
   .linha{display:flex;align-items:center;justify-content:space-between;gap:12px;
-    padding:14px 0;border-top:1px solid rgba(233,185,59,.2)}
-  .linha:first-of-type{border-top:0}
-  .rotulo b{display:block;font-size:1.08rem}
-  .rotulo small{color:var(--suave);font-size:.88rem}
+    padding:12px 0;border-top:1px solid rgba(233,185,59,.2)}
+  .linha.primeira{margin-top:10px}
+  .rotulo b{display:block;font-size:1.1rem}
+  .rotulo small{color:var(--suave);font-size:.9rem}
   .passo{display:flex;align-items:center;gap:6px;flex:none}
   .passo button{
-    width:46px;height:46px;border-radius:50%;border:2px solid var(--ouro);background:transparent;
+    width:48px;height:48px;border-radius:50%;border:2px solid var(--ouro);background:transparent;
     color:var(--ouro);font:700 1.5rem/1 Georgia,serif;cursor:pointer;padding:0;
   }
   .passo button:disabled{opacity:.3}
-  .passo output{min-width:36px;text-align:center;font-size:1.5rem;font-weight:700}
+  .passo output{min-width:36px;text-align:center;font-size:1.6rem;font-weight:700}
 
-  .resumo{margin:6px 0 16px;color:var(--suave);font-size:.95rem;min-height:1.4em}
-  .erro{color:var(--erro);margin:0 0 12px;min-height:1.2em;font-size:.95rem}
-  form .btn{width:100%}
-  form .btn[disabled]{opacity:.6}
+  .resumo{margin:4px 0 10px;color:var(--suave);font-size:.95rem}
+  .erro{color:var(--erro);margin:0 0 10px;min-height:1.2em;font-size:.95rem}
 
-  .ok{
-    display:none;background:var(--painel);border:2px solid var(--ouro);border-radius:16px;
-    padding:24px 18px;text-align:center;
-  }
-  .ok.ativo{display:block;animation:entra .4s ease-out}
-  .ok h3{margin:0 0 8px;font-size:1.5rem;color:var(--ouro)}
+  .ok{text-align:center;padding:8px 0 4px}
+  .ok h3{margin:0 0 8px;font-size:1.6rem;color:var(--ouro)}
   .ok p{margin:0 0 6px}
-  .ok .btn{margin-top:14px;width:100%}
-  @keyframes entra{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
-  @media (prefers-reduced-motion:reduce){.ok.ativo{animation:none}}
+  .ok .btn{margin-top:14px}
 
-  .zap{
-    position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:10;
-    display:flex;align-items:center;gap:8px;background:#25d366;color:#052e16;text-decoration:none;
-    border-radius:999px;padding:12px 18px 12px 14px;font:700 .98rem Georgia,serif;
-    box-shadow:0 6px 18px rgba(0,0,0,.45);
-  }
-  .zap svg{width:26px;height:26px}
-  footer{margin:28px 0 0;text-align:center;color:var(--suave);font-size:.85rem}
+  .opcoes{display:grid;gap:10px;margin-top:10px}
+  .opcoes .btn.sec{border-color:transparent;color:var(--suave);min-height:48px}
   .oculto{display:none!important}
 </style>
 </head>
@@ -105,130 +119,121 @@
 
   <img class="convite" src="convite.jpg" alt="Convite: Confraternização do 3º Pelotão de Itaverava, sábado 19/12/2026, início às 12h, Sítio Olhos D’água (sítio do Wilson)" width="900" height="1127">
 
-  <div class="acoes">
-    <a class="btn cheio" id="btnMapa" href="#" target="_blank" rel="noopener">
+  <div class="menu">
+    <button class="btn principal" id="btnConfirmar" type="button">Confirmar presença</button>
+    <button class="btn" id="btnRota" type="button">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
       Como chegar
-    </a>
-    <a class="btn" id="btnWaze" href="#" target="_blank" rel="noopener">Abrir no Waze</a>
-    <button class="btn" id="btnAgenda" type="button">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zm12 8v10H5V10h14z"/></svg>
-      Salvar na agenda
     </button>
+    <a class="btn zap" id="btnZap" href="#" target="_blank" rel="noopener" aria-label="Tirar dúvidas no WhatsApp com o SGT Gabriel">
+      <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.04 3C9.4 3 4 8.35 4 14.95c0 2.35.69 4.54 1.88 6.39L4 29l7.9-1.83a12.1 12.1 0 0 0 4.14.73C22.68 27.9 28 22.55 28 15.95S22.68 3 16.04 3zm0 22.6c-1.3 0-2.56-.28-3.7-.8l-.7-.32-4.1.95.97-3.95-.4-.68a9.4 9.4 0 0 1-1.4-4.85c0-5.2 4.3-9.4 9.5-9.4 5.2 0 9.4 4.2 9.4 9.4 0 5.2-4.2 9.65-9.57 9.65zm5.4-6.9c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.46-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.57-.48-.5-.67-.5h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1-1.04 2.45s1.07 2.85 1.22 3.05c.15.2 2.1 3.2 5.07 4.48.7.3 1.26.48 1.7.62.72.23 1.37.2 1.88.12.57-.08 1.75-.7 2-1.4.25-.68.25-1.27.17-1.4-.07-.12-.27-.2-.57-.35z"/></svg>
+      Dúvidas
+    </a>
   </div>
-
-  <section id="areaForm">
-    <h2>Confirme sua presença</h2>
-    <p class="sub">Leva menos de um minuto. Isso ajuda a organizar a comida e a bebida.</p>
-
-    <form id="form" novalidate>
-      <label class="campo" for="nome">Seu nome</label>
-      <input type="text" id="nome" name="nome" placeholder="Nome e sobrenome" autocomplete="name" maxlength="80">
-
-      <div class="linha" style="margin-top:14px">
-        <div class="rotulo"><b>Adultos</b><small>acima de 12 anos, contando você</small></div>
-        <div class="passo" data-campo="adultos">
-          <button type="button" data-d="-1" aria-label="Diminuir adultos">−</button>
-          <output id="vAdultos" aria-live="polite">1</output>
-          <button type="button" data-d="1" aria-label="Aumentar adultos">+</button>
-        </div>
-      </div>
-
-      <div class="linha">
-        <div class="rotulo"><b>Crianças</b><small>de 6 a 12 anos</small></div>
-        <div class="passo" data-campo="criancas">
-          <button type="button" data-d="-1" aria-label="Diminuir crianças">−</button>
-          <output id="vCriancas" aria-live="polite">0</output>
-          <button type="button" data-d="1" aria-label="Aumentar crianças">+</button>
-        </div>
-      </div>
-
-      <div class="linha">
-        <div class="rotulo"><b>Quantos bebem álcool?</b><small>entre os adultos</small></div>
-        <div class="passo" data-campo="alcool">
-          <button type="button" data-d="-1" aria-label="Diminuir quem bebe álcool">−</button>
-          <output id="vAlcool" aria-live="polite">0</output>
-          <button type="button" data-d="1" aria-label="Aumentar quem bebe álcool">+</button>
-        </div>
-      </div>
-
-      <p class="resumo" id="resumo"></p>
-      <p class="erro" id="erro" role="alert"></p>
-
-      <button class="btn cheio" id="btnEnviar" type="submit" style="grid-column:auto">Confirmar presença</button>
-    </form>
-  </section>
-
-  <section class="ok" id="ok" aria-live="polite">
-    <h3>Presença confirmada!</h3>
-    <p id="okTexto"></p>
-    <p>Sábado, 19/12/2026, às 12h, no Sítio Olhos D’água.</p>
-    <button class="btn" id="btnAgenda2" type="button">Salvar na agenda</button>
-    <button class="btn" id="btnOutra" type="button" style="margin-top:10px;border-color:transparent;color:var(--suave)">Confirmar outra pessoa ou família</button>
-  </section>
 
   <footer>3º Pelotão · Polícia Militar de Minas Gerais · Itaverava</footer>
 </main>
 
-<a class="zap" id="btnZap" href="#" target="_blank" rel="noopener" aria-label="Tirar dúvidas no WhatsApp com o SGT Gabriel">
-  <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.04 3C9.4 3 4 8.35 4 14.95c0 2.35.69 4.54 1.88 6.39L4 29l7.9-1.83a12.1 12.1 0 0 0 4.14.73C22.68 27.9 28 22.55 28 15.95S22.68 3 16.04 3zm0 22.6c-1.3 0-2.56-.28-3.7-.8l-.7-.32-4.1.95.97-3.95-.4-.68a9.4 9.4 0 0 1-1.4-4.85c0-5.2 4.3-9.4 9.5-9.4 5.2 0 9.4 4.2 9.4 9.4 0 5.2-4.2 9.65-9.57 9.65zm5.4-6.9c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.46-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.57-.48-.5-.67-.5h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1-1.04 2.45s1.07 2.85 1.22 3.05c.15.2 2.1 3.2 5.07 4.48.7.3 1.26.48 1.7.62.72.23 1.37.2 1.88.12.57-.08 1.75-.7 2-1.4.25-.68.25-1.27.17-1.4-.07-.12-.27-.2-.57-.35z"/></svg>
-  Dúvidas
-</a>
+<!-- Janela: confirmar presença -->
+<div class="camada" id="camadaForm" hidden>
+  <div class="folha" role="dialog" aria-modal="true" aria-labelledby="tituloForm">
+    <div id="blocoForm">
+      <div class="topo">
+        <h2 id="tituloForm">Confirmar presença</h2>
+        <button class="fechar" type="button" data-fechar aria-label="Fechar">×</button>
+      </div>
+
+      <form id="form" novalidate>
+        <label class="campo" for="nome">Seu nome</label>
+        <input type="text" id="nome" name="nome" placeholder="Nome e sobrenome" autocomplete="name" maxlength="80">
+
+        <div class="linha primeira">
+          <div class="rotulo"><b>Adultos</b><small>acima de 12 anos, contando você</small></div>
+          <div class="passo" data-campo="adultos">
+            <button type="button" data-d="-1" aria-label="Diminuir adultos">−</button>
+            <output id="vAdultos" aria-live="polite">1</output>
+            <button type="button" data-d="1" aria-label="Aumentar adultos">+</button>
+          </div>
+        </div>
+
+        <div class="linha">
+          <div class="rotulo"><b>Crianças</b><small>de 6 a 12 anos</small></div>
+          <div class="passo" data-campo="criancas">
+            <button type="button" data-d="-1" aria-label="Diminuir crianças">−</button>
+            <output id="vCriancas" aria-live="polite">0</output>
+            <button type="button" data-d="1" aria-label="Aumentar crianças">+</button>
+          </div>
+        </div>
+
+        <div class="linha">
+          <div class="rotulo"><b>Quantos bebem álcool?</b><small>entre os adultos</small></div>
+          <div class="passo" data-campo="alcool">
+            <button type="button" data-d="-1" aria-label="Diminuir quem bebe álcool">−</button>
+            <output id="vAlcool" aria-live="polite">0</output>
+            <button type="button" data-d="1" aria-label="Aumentar quem bebe álcool">+</button>
+          </div>
+        </div>
+
+        <p class="resumo" id="resumo"></p>
+        <p class="erro" id="erro" role="alert"></p>
+
+        <button class="btn principal" id="btnEnviar" type="submit">Enviar confirmação</button>
+      </form>
+    </div>
+
+    <div class="ok oculto" id="ok" aria-live="polite">
+      <h3>Presença confirmada!</h3>
+      <p id="okTexto"></p>
+      <p>Sábado, 19/12/2026, às 12h, no Sítio Olhos D’água.</p>
+      <button class="btn" type="button" data-fechar>Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Janela: como chegar -->
+<div class="camada" id="camadaRota" hidden>
+  <div class="folha" role="dialog" aria-modal="true" aria-labelledby="tituloRota">
+    <div class="topo">
+      <h2 id="tituloRota">Abrir rota no</h2>
+      <button class="fechar" type="button" data-fechar aria-label="Fechar">×</button>
+    </div>
+    <div class="opcoes">
+      <a class="btn principal" id="linkMaps" href="#" target="_blank" rel="noopener">Google Maps</a>
+      <a class="btn principal" id="linkWaze" href="#" target="_blank" rel="noopener" style="background:transparent;color:var(--ouro)">Waze</a>
+      <button class="btn sec" type="button" data-fechar>Cancelar</button>
+    </div>
+  </div>
+</div>
 
 <script>
 /* ====== CONFIGURAÇÃO — edite só aqui ====== */
 const CONFIG = {
-  // URL do Apps Script (termina em /exec). Cole aqui depois de publicar.
   scriptUrl: "https://script.google.com/macros/s/AKfycbxSD3PlCajAAK9qC2F1iFzLHpKUALzaKmvv6q5jgdn68JA2N7hxJy-jSEcYbs5Hk4z9og/exec",
-
-  // Local do evento
   lat: -20.6366643,
   lng: -43.6243423,
-  linkMapa: "https://maps.app.goo.gl/ZGMwWXrm5SYSAnKb9",
-
-  // WhatsApp do SGT Gabriel (DDI 55 + DDD 31 + número)
-  whatsapp: "5531996915365",
-
-  // Evento (horário de Brasília, UTC-3)
-  tituloEvento: "Confraternização do 3º Pelotão – Itaverava",
-  localEvento: "Sítio Olhos D'água (sítio do Wilson), Itaverava - MG",
-  inicioUTC: "20261219T150000Z",  // 12h em Brasília
-  fimUTC:    "20261219T210000Z"   // 18h em Brasília (estimado)
+  whatsapp: "5531996915365"   // SGT Gabriel: 55 + DDD 31 + número
 };
 /* ========================================= */
 
 const $ = id => document.getElementById(id);
 
 /* Links */
-$("btnMapa").href = CONFIG.linkMapa;
-$("btnWaze").href = `https://waze.com/ul?ll=${CONFIG.lat},${CONFIG.lng}&navigate=yes`;
+$("linkMaps").href = `https://www.google.com/maps/dir/?api=1&destination=${CONFIG.lat},${CONFIG.lng}&travelmode=driving`;
+$("linkWaze").href = `https://waze.com/ul?ll=${CONFIG.lat},${CONFIG.lng}&navigate=yes`;
 $("btnZap").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Olá, SGT Gabriel! Tenho uma dúvida sobre a confraternização do 3º Pelotão.")}`;
 
-/* Agenda (.ics) */
-function baixarAgenda(){
-  const linhas = [
-    "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Confraternizacao 3 Pelotao//PT-BR","CALSCALE:GREGORIAN",
-    "BEGIN:VEVENT",
-    "UID:confraternizacao-3pelotao-20261219@itaverava",
-    "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,""),
-    "DTSTART:" + CONFIG.inicioUTC,
-    "DTEND:" + CONFIG.fimUTC,
-    "SUMMARY:" + CONFIG.tituloEvento,
-    "LOCATION:" + CONFIG.localEvento.replace(/,/g,"\\,"),
-    "GEO:" + CONFIG.lat + ";" + CONFIG.lng,
-    "DESCRIPTION:Mapa: " + CONFIG.linkMapa,
-    "BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:Amanhã tem confraternização do 3º Pelotão","END:VALARM",
-    "END:VEVENT","END:VCALENDAR"
-  ];
-  const blob = new Blob([linhas.join("\r\n")], {type:"text/calendar;charset=utf-8"});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url; a.download = "confraternizacao-3-pelotao.ics";
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url), 2000);
-}
-$("btnAgenda").onclick = baixarAgenda;
-$("btnAgenda2").onclick = baixarAgenda;
+/* Janelas */
+function abrir(el){ el.hidden = false; document.body.style.overflow = "hidden"; }
+function fechar(el){ el.hidden = true; document.body.style.overflow = ""; }
+document.querySelectorAll(".camada").forEach(c=>{
+  c.addEventListener("click", e=>{
+    if (e.target === c || e.target.closest("[data-fechar]")) fechar(c);
+  });
+});
+document.addEventListener("keydown", e=>{
+  if (e.key === "Escape") document.querySelectorAll(".camada:not([hidden])").forEach(fechar);
+});
+$("btnRota").onclick = ()=> abrir($("camadaRota"));
 
 /* Contadores */
 const estado = {adultos:1, criancas:0, alcool:0};
@@ -256,12 +261,21 @@ document.querySelectorAll(".passo").forEach(p=>{
   p.addEventListener("click", e=>{
     const b = e.target.closest("button"); if(!b) return;
     const k = p.dataset.campo;
-    estado[k] += Number(b.dataset.d);
-    estado[k] = Math.max(limites[k][0], estado[k]);
+    estado[k] = Math.max(limites[k][0], estado[k] + Number(b.dataset.d));
     desenhar();
   });
 });
-desenhar();
+
+/* Abrir o formulário sempre limpo */
+$("btnConfirmar").onclick = ()=>{
+  $("nome").value = "";
+  estado.adultos = 1; estado.criancas = 0; estado.alcool = 0;
+  $("erro").textContent = "";
+  $("ok").classList.add("oculto");
+  $("blocoForm").classList.remove("oculto");
+  desenhar();
+  abrir($("camadaForm"));
+};
 
 /* Envio */
 $("form").addEventListener("submit", async ev=>{
@@ -275,7 +289,6 @@ $("form").addEventListener("submit", async ev=>{
 
   const dados = {nome, adultos:estado.adultos, criancas:estado.criancas, alcool:estado.alcool};
   try{
-    if (CONFIG.scriptUrl.startsWith("COLE_AQUI")) throw new Error("scriptUrl não configurada");
     await fetch(CONFIG.scriptUrl, {
       method:"POST", mode:"no-cors",
       headers:{"Content-Type":"text/plain;charset=utf-8"},
@@ -283,24 +296,17 @@ $("form").addEventListener("submit", async ev=>{
     });
     const pessoas = dados.adultos + dados.criancas;
     $("okTexto").textContent = `${nome}, anotamos ${pessoas} ${pessoas===1?"pessoa":"pessoas"} (${dados.adultos} ${dados.adultos===1?"adulto":"adultos"}${dados.criancas?` e ${dados.criancas} ${dados.criancas===1?"criança":"crianças"}`:""}).`;
-    $("areaForm").classList.add("oculto");
-    $("ok").classList.add("ativo");
-    window.scrollTo({top:$("ok").offsetTop - 16, behavior:"smooth"});
+    $("blocoForm").classList.add("oculto");
+    $("ok").classList.remove("oculto");
   }catch(err){
     console.error(err);
     $("erro").textContent = "Não conseguimos enviar agora. Confira sua internet e tente de novo, ou chame o SGT Gabriel no WhatsApp.";
   }finally{
-    btn.disabled = false; btn.textContent = "Confirmar presença";
+    btn.disabled = false; btn.textContent = "Enviar confirmação";
   }
 });
 
-$("btnOutra").onclick = ()=>{
-  $("nome").value = "";
-  estado.adultos = 1; estado.criancas = 0; estado.alcool = 0; desenhar();
-  $("ok").classList.remove("ativo");
-  $("areaForm").classList.remove("oculto");
-  $("nome").focus();
-};
+desenhar();
 </script>
 </body>
 </html>
