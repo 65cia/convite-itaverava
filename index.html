@@ -173,15 +173,6 @@
           </div>
         </div>
 
-        <div class="linha">
-          <div class="rotulo"><b>Quantos bebem álcool?</b><small>entre os adultos</small></div>
-          <div class="passo" data-campo="alcool">
-            <button type="button" data-d="-1" aria-label="Diminuir quem bebe álcool">−</button>
-            <output id="vAlcool" aria-live="polite">0</output>
-            <button type="button" data-d="1" aria-label="Aumentar quem bebe álcool">+</button>
-          </div>
-        </div>
-
         <p class="resumo" id="resumo"></p>
         <p class="erro" id="erro" role="alert"></p>
 
@@ -245,17 +236,16 @@ document.addEventListener("keydown", e=>{
 $("btnRota").onclick = ()=> abrir($("camadaRota"));
 
 /* Contadores */
-const estado = {adultos:1, criancas:0, alcool:0};
-const limites = {adultos:[1,30], criancas:[0,30], alcool:[0,30]};
-const saidas = {adultos:$("vAdultos"), criancas:$("vCriancas"), alcool:$("vAlcool")};
+const estado = {adultos:1, criancas:0};
+const limites = {adultos:[1,30], criancas:[0,30]};
+const saidas = {adultos:$("vAdultos"), criancas:$("vCriancas")};
 
 function desenhar(){
-  if (estado.alcool > estado.adultos) estado.alcool = estado.adultos;
   for (const k in estado) saidas[k].textContent = estado[k];
   document.querySelectorAll(".passo").forEach(p=>{
     const k = p.dataset.campo;
     const [menos, mais] = p.querySelectorAll("button");
-    const max = k === "alcool" ? estado.adultos : limites[k][1];
+    const max = limites[k][1];
     menos.disabled = estado[k] <= limites[k][0];
     mais.disabled = estado[k] >= max;
   });
@@ -263,8 +253,7 @@ function desenhar(){
   $("resumo").textContent =
     `${pessoas} ${pessoas===1?"pessoa":"pessoas"}: ` +
     `${estado.adultos} ${estado.adultos===1?"adulto":"adultos"}` +
-    (estado.criancas ? `, ${estado.criancas} ${estado.criancas===1?"criança":"crianças"}` : "") +
-    (estado.alcool ? ` · ${estado.alcool} ${estado.alcool===1?"bebe":"bebem"} álcool` : "");
+    (estado.criancas ? `, ${estado.criancas} ${estado.criancas===1?"criança":"crianças"}` : "");
 }
 document.querySelectorAll(".passo").forEach(p=>{
   p.addEventListener("click", e=>{
@@ -278,7 +267,7 @@ document.querySelectorAll(".passo").forEach(p=>{
 /* Abrir o formulário sempre limpo */
 $("btnConfirmar").onclick = ()=>{
   $("nome").value = "";
-  estado.adultos = 1; estado.criancas = 0; estado.alcool = 0;
+  estado.adultos = 1; estado.criancas = 0;
   $("erro").textContent = "";
   $("ok").classList.add("oculto");
   $("blocoForm").classList.remove("oculto");
@@ -296,7 +285,7 @@ $("form").addEventListener("submit", async ev=>{
   const btn = $("btnEnviar");
   btn.disabled = true; btn.textContent = "Enviando…";
 
-  const dados = {nome, adultos:estado.adultos, criancas:estado.criancas, alcool:estado.alcool};
+  const dados = {nome, adultos:estado.adultos, criancas:estado.criancas};
   try{
     await fetch(CONFIG.scriptUrl, {
       method:"POST", mode:"no-cors",
