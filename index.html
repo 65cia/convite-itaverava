@@ -217,8 +217,9 @@
 /* ====== CONFIGURAÇÃO — edite só aqui ====== */
 const CONFIG = {
   scriptUrl: "https://script.google.com/macros/s/AKfycbxSD3PlCajAAK9qC2F1iFzLHpKUALzaKmvv6q5jgdn68JA2N7hxJy-jSEcYbs5Hk4z9og/exec",
-  lat: -20.6366643,
-  lng: -43.6243423,
+  mapsUrl: "https://maps.app.goo.gl/igZHb6goNKKRUUvm6?g_st=aw",
+  lat: -20.6436504,
+  lng: -43.7064262,
   whatsapp: "5531996915365"   // SGT Gabriel: 55 + DDD 31 + número
 };
 /* ========================================= */
@@ -226,7 +227,7 @@ const CONFIG = {
 const $ = id => document.getElementById(id);
 
 /* Links */
-$("linkMaps").href = `https://www.google.com/maps/dir/?api=1&destination=${CONFIG.lat},${CONFIG.lng}&travelmode=driving`;
+$("linkMaps").href = CONFIG.mapsUrl;
 $("linkWaze").href = `https://waze.com/ul?ll=${CONFIG.lat},${CONFIG.lng}&navigate=yes`;
 $("btnZap").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Olá, SGT Gabriel! Tenho uma dúvida sobre a confraternização do 3º Pelotão.")}`;
 
